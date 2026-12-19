@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Little Birthday Surprise for Priti 💗</title>
+<style>
+:root{--pink:#ff5f9e;--deep:#a92e70;--cream:#fff8f4;--gold:#ffd66b}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Georgia,"Times New Roman",serif;overflow:hidden;background:radial-gradient(circle at 20% 15%,#fff4f8 0 8%,transparent 32%),radial-gradient(circle at 85% 80%,#ffe6f0 0 10%,transparent 35%),linear-gradient(135deg,#ffe5ef,#fff7ec 48%,#f8e8ff);color:#6c2450}
+.scene{min-height:100%;display:grid;place-items:center;padding:22px;position:relative;isolation:isolate}
+.glow{position:absolute;width:340px;height:340px;border-radius:50%;background:#ff9bc733;filter:blur(35px);z-index:-1;animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.2);opacity:.6}}
+.panel{width:min(570px,94vw);text-align:center;padding:clamp(25px,6vw,48px) 24px;border:1px solid #ffffffc9;border-radius:28px;background:#ffffffa8;box-shadow:0 22px 70px #a92e7020, inset 0 1px #fff;backdrop-filter:blur(12px);position:relative}
+.kicker{font:700 11px/1.2 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#b64c7c}
+h1{font-size:clamp(32px,8vw,54px);line-height:1.08;margin:15px 0 8px;color:#a92e70;font-weight:normal}
+.subtitle{font-size:clamp(15px,3.5vw,18px);color:#8b5570;margin:0 0 27px}
+.gift{font-size:clamp(70px,18vw,112px);line-height:1.1;display:block;filter:drop-shadow(0 12px 8px #a92e7020);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(2deg)}}
+button{border:0;background:linear-gradient(135deg,#ff75a9,#d94b91);color:#fff;border-radius:999px;padding:16px 29px;font:700 15px Arial,sans-serif;letter-spacing:.4px;box-shadow:0 10px 24px #d94b9140;cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-3px);box-shadow:0 14px 28px #d94b9155}
+button:active{transform:scale(.97)}
+.hint{font:12px Arial,sans-serif;color:#a46a86;margin-top:14px}
+.hidden{display:none!important}
+.reveal h2{font-size:clamp(34px,9vw,58px);font-weight:normal;color:#ad2f70;margin:5px 0 12px}
+.reveal .bigwish{font-size:clamp(17px,4vw,22px);line-height:1.55;color:#78425f;margin:0 auto 20px;max-width:440px}
+.signature{font-style:italic;color:#bd5786;font-size:18px}
+.heart{font-size:25px;display:inline-block;animation:heartbeat 1.2s infinite}
+@keyframes heartbeat{50%{transform:scale(1.25)}}
+#rain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.fall{position:absolute;top:-12vh;animation:fall linear forwards;will-change:transform}
+@keyframes fall{to{transform:translate3d(var(--drift),120vh,0) rotate(var(--spin));opacity:.9}}
+.sparkle{position:absolute;color:#e8a72e;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.25;transform:scale(.6)}}
+.footer{font:11px Arial,sans-serif;color:#b47b97;margin-top:25px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="rain" aria-hidden="true"></div>
+<main class="scene">
+ <div class="glow"></div>
+ <section class="panel" id="intro">
+  <div class="kicker">A tiny surprise, made with love</div>
+  <h1>Hey, Priti!</h1>
+  <p class="subtitle">Someone has a little birthday magic waiting for you…</p>
+  <span class="gift" aria-hidden="true">🎁</span>
+  <div style="height:24px"></div>
+  <button id="openBtn" type="button">💗 Press to open your surprise</button>
+  <div class="hint">Go on… tap the button ✨</div>
+  <div class="footer">A little box of happiness, just for you</div>
+ </section>
+ <section class="panel reveal hidden" id="message" aria-live="polite">
+  <div class="kicker">Today is all about you</div>
+  <div style="font-size:clamp(40px,10vw,64px);margin:8px 0">🌸🍫🎂🌷</div>
+  <h2>Happy Birthday,<br>Priti!</h2>
+  <p class="bigwish">May your day be sprinkled with sweetness, wrapped in love, and filled with beautiful moments. Keep smiling, keep shining, and may this new year bring you everything your heart wishes for. 💕</p>
+  <div class="heart">💖</div>
+  <p class="signature">Have the sweetest birthday ever!</p>
+  <button id="againBtn" type="button">Replay the magic ✨</button>
+  <div class="footer">With lots of birthday wishes 🌷</div>
+ </section>
+</main>
+<script>
+const rain=document.getElementById('rain');
+const intro=document.getElementById('intro');
+const message=document.getElementById('message');
+const openBtn=document.getElementById('openBtn');
+const againBtn=document.getElementById('againBtn');
+const treats=['🍫','🌹','🌸','🌷','💐','🍬','✨','💗','🍫','🌼'];
+let timers=[];
+function shower(){
+  rain.innerHTML='';
+  const count=105;
+  for(let i=0;i<count;i++){
+    const item=document.createElement('span');
+    item.className='fall';
+    item.textContent=treats[Math.floor(Math.random()*treats.length)];
+    const left=Math.random()*100;
+    const duration=3.2+Math.random()*4.5;
+    const delay=Math.random()*2.1;
+    item.style.left=left+'vw';
+    item.style.fontSize=(19+Math.random()*25)+'px';
+    item.style.animationDuration=duration+'s';
+    item.style.animationDelay=delay+'s';
+    item.style.setProperty('--drift',((Math.random()-.5)*34)+'vw');
+    item.style.setProperty('--spin',((Math.random()-.5)*900)+'deg');
+    rain.appendChild(item);
+  }
+}
+function openSurprise(){
+  intro.classList.add('hidden');
+  message.classList.remove('hidden');
+  shower();
+  setTimeout(()=>{rain.innerHTML=''},8500);
+}
+function replay(){
+  message.classList.add('hidden');
+  intro.classList.remove('hidden');
+  rain.innerHTML='';
+}
+openBtn.addEventListener('click',openSurprise);
+againBtn.addEventListener('click',replay);
+</script>
+</body>
+</html>
